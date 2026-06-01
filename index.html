@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sitio web frontend para Proviemplea, actor externo VcM de Evaluacion 3.">
+    <title>Proviemplea | Evaluacion 3 Frontend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#inicio" aria-label="Inicio Proviemplea">
+            <span class="logo-muni">PE</span>
+            Proviemplea
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="#programa">Programa</a></li>
+              <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+              <li class="nav-item"><a class="nav-link" href="#oportunidades">Oportunidades</a></li>
+              <li class="nav-item"><a class="nav-link" href="#postulacion">Postulacion</a></li>
+            </ul>
+            <button class="btn btn-outline-primary ms-lg-3" id="btnContraste" type="button" aria-pressed="false">
+              <i class="bi bi-circle-half" aria-hidden="true"></i> Contraste
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio">
+        <img src="assets/proviemplea-hero.png" alt="Personas participando en una orientacion laboral" class="hero-img">
+        <div class="hero-text container">
+          <p class="hero-kicker">Vinculacion con el Medio 2026</p>
+          <h1>Proviemplea</h1>
+          <p>Plataforma informativa para apoyar orientacion laboral, capacitacion y postulacion a oportunidades de empleo.</p>
+          <a class="btn btn-primary btn-lg me-2 mb-2" href="#oportunidades">
+            <i class="bi bi-briefcase" aria-hidden="true"></i> Ver oportunidades
+          </a>
+          <a class="btn btn-light btn-lg mb-2" href="#postulacion">
+            <i class="bi bi-send" aria-hidden="true"></i> Postular
+          </a>
+        </div>
+      </section>
+
+      <section class="py-4 bg-light" aria-label="Accesos rapidos">
+        <div class="container">
+          <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+              <a class="quick-card" href="#programa"><i class="bi bi-info-circle"></i><span>Sobre el actor</span></a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a class="quick-card" href="#servicios"><i class="bi bi-person-workspace"></i><span>Servicios</span></a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a class="quick-card" href="#oportunidades"><i class="bi bi-search"></i><span>Buscar empleo</span></a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a class="quick-card" href="#postulacion"><i class="bi bi-file-earmark-check"></i><span>Formulario</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space" id="programa">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <p class="mini-title">Actor externo</p>
+              <h2>Apoyo para la insercion laboral</h2>
+              <p class="lead" id="actorDescripcion">Este sitio presenta una propuesta frontend para Proviemplea, enfocada en facilitar el acceso a informacion laboral y mejorar la comunicacion con personas usuarias.</p>
+              <span class="badge text-bg-primary" id="estadoActor">Cargando datos</span>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <article class="metric-box">
+                    <strong>3</strong>
+                    <span id="actorResumen">Lineas de apoyo</span>
+                  </article>
+                </div>
+                <div class="col-md-4">
+                  <article class="metric-box">
+                    <strong>5</strong>
+                    <span>Oportunidades filtrables</span>
+                  </article>
+                </div>
+                <div class="col-md-4">
+                  <article class="metric-box">
+                    <strong>100%</strong>
+                    <span id="actorImpacto">Diseno responsivo</span>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space bg-light" id="servicios">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+            <div>
+              <p class="mini-title">Servicios Proviemplea</p>
+              <h2>Orientacion y acompanamiento</h2>
+              <p class="text-muted mb-0">Los servicios se cargan con JavaScript desde una API y usan respaldo local si no hay conexion.</p>
+            </div>
+            <span class="badge text-bg-primary" id="estadoApi">Cargando datos</span>
+          </div>
+          <div id="listaServicios" class="row g-4" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section-space" id="oportunidades">
+        <div class="container">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+              <p class="mini-title">Oportunidades</p>
+              <h2>Buscador laboral</h2>
+              <p>Filtra ofertas por texto y modalidad. El contador se actualiza mientras se escribe.</p>
+              <label for="buscadorOfertas" class="form-label">Buscar oportunidad</label>
+              <input class="form-control" type="search" id="buscadorOfertas" placeholder="Ej: ventas, remoto, practica" aria-describedby="contadorOfertas">
+
+              <label for="filtroModalidad" class="form-label mt-3">Modalidad</label>
+              <select class="form-select" id="filtroModalidad">
+                <option value="todas">Todas</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Hibrida">Hibrida</option>
+                <option value="Remota">Remota</option>
+              </select>
+              <p class="mt-2 text-muted" id="contadorOfertas" aria-live="polite"></p>
+            </div>
+            <div class="col-lg-8">
+              <div id="listaOfertas" class="row g-3" aria-label="Lista de oportunidades laborales"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space bg-light" id="postulacion">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <p class="mini-title">Postulacion</p>
+              <h2>Formulario de contacto</h2>
+              <p>Valida nombre, correo, telefono, area de interes y mensaje antes de enviar.</p>
+              <address>
+                <strong>Proviemplea</strong><br>
+                Programa de orientacion e intermediacion laboral<br>
+                Correo: <a href="mailto:contacto@proviemplea.cl">contacto@proviemplea.cl</a><br>
+                Horario: lunes a viernes, 09:00 a 18:00 hrs.
+              </address>
+            </div>
+
+            <div class="col-lg-7">
+              <form id="formPostulacion" class="card contact-card" novalidate>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nombre" class="form-label">Nombre completo</label>
+                      <input type="text" id="nombre" class="form-control" required minlength="3" autocomplete="name">
+                      <div id="errorNombre" class="form-text" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="correo" class="form-label">Correo electronico</label>
+                      <input type="email" id="correo" class="form-control" required autocomplete="email">
+                      <div id="errorCorreo" class="form-text" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="telefono" class="form-label">Telefono</label>
+                      <input type="tel" id="telefono" class="form-control" required minlength="8" autocomplete="tel">
+                      <div id="errorTelefono" class="form-text" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="areaInteres" class="form-label">Area de interes</label>
+                      <select id="areaInteres" class="form-select" required>
+                        <option value="">Seleccione una opcion</option>
+                        <option>Ventas y atencion</option>
+                        <option>Administracion</option>
+                        <option>Logistica</option>
+                        <option>Tecnologia</option>
+                      </select>
+                      <div id="errorArea" class="form-text" aria-live="polite"></div>
+                    </div>
+                    <div class="col-12">
+                      <label for="mensaje" class="form-label">Mensaje</label>
+                      <textarea id="mensaje" class="form-control" rows="5" required minlength="12"></textarea>
+                      <div id="errorMensaje" class="form-text" aria-live="polite"></div>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary mt-3" type="submit">
+                    <i class="bi bi-send" aria-hidden="true"></i> Enviar postulacion
+                  </button>
+                  <p id="resultadoFormulario" class="mt-3 mb-0 fw-bold" aria-live="assertive"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer text-center text-md-start">
+      <div class="container">
+        <p class="mb-0">Trabajo academico - Evaluacion 3 Desarrollo Frontend - Proviemplea VcM</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

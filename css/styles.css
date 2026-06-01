@@ -1,0 +1,267 @@
+:root {
+  --azul: #155e75;
+  --azul-oscuro: #083344;
+  --verde: #2f855a;
+  --amarillo: #f59e0b;
+  --texto: #172126;
+  --borde: #d7e2e7;
+}
+
+body {
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  padding-top: 72px;
+}
+
+.skip-link {
+  background: #000;
+  color: #fff;
+  left: 10px;
+  padding: 8px 12px;
+  position: fixed;
+  top: -50px;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.logo-muni {
+  background: var(--azul);
+  border-radius: 6px;
+  color: #fff;
+  display: inline-block;
+  margin-right: 8px;
+  padding: 6px 8px;
+}
+
+.btn-primary {
+  background-color: var(--azul);
+  border-color: var(--azul);
+}
+
+.btn-primary:hover {
+  background-color: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+}
+
+.btn-outline-primary {
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--azul);
+  border-color: var(--azul);
+}
+
+.hero {
+  align-items: center;
+  display: flex;
+  min-height: 540px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  background: linear-gradient(90deg, rgba(8, 51, 68, .88), rgba(8, 51, 68, .48), rgba(8, 51, 68, .2));
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.hero-img {
+  height: 100%;
+  left: 0;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.hero-text {
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-kicker {
+  color: #fde68a;
+  font-size: .95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 3.4rem;
+  font-weight: 700;
+  max-width: 720px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 640px;
+}
+
+.quick-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  color: var(--texto);
+  display: block;
+  min-height: 105px;
+  padding: 18px 10px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.quick-card:hover,
+.quick-card:focus {
+  border-color: var(--azul);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  transform: translateY(-3px);
+}
+
+.quick-card i {
+  color: var(--verde);
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.section-space {
+  padding: 70px 0;
+}
+
+.mini-title {
+  color: var(--verde);
+  font-size: .85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+.metric-box {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--amarillo);
+  border-radius: 8px;
+  height: 100%;
+  padding: 20px;
+}
+
+.metric-box strong {
+  color: var(--azul);
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.metric-box span {
+  color: #526168;
+}
+
+.icon-service {
+  color: var(--azul);
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.service-card,
+.oferta-card {
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  height: 100%;
+  padding: 18px;
+  transition: .2s;
+}
+
+.service-card:hover,
+.service-card:focus-within,
+.oferta-card:hover {
+  transform: translateY(-4px);
+}
+
+.service-card p,
+.oferta-card p {
+  color: #5f6d66;
+}
+
+.form-text {
+  min-height: 22px;
+}
+
+.is-invalid + .form-text,
+.texto-error {
+  color: #b00020;
+}
+
+.is-valid + .form-text,
+.texto-ok {
+  color: var(--verde);
+}
+
+.contact-card {
+  border-radius: 8px;
+}
+
+.footer {
+  background: var(--azul-oscuro);
+  color: #fff;
+  padding: 24px 0;
+}
+
+body.modo-contraste {
+  background: #fff;
+  color: #000;
+}
+
+body.modo-contraste .hero::before {
+  background: rgba(0, 0, 0, .82);
+}
+
+body.modo-contraste .quick-card,
+body.modo-contraste .card,
+body.modo-contraste .service-card,
+body.modo-contraste .oferta-card,
+body.modo-contraste .metric-box {
+  border: 2px solid #000;
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 66px;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+
+  .section-space {
+    padding: 46px 0;
+  }
+}
