@@ -1,129 +1,199 @@
-const API_ABOUT_US = 'https://ciisa.coningenio.cl/v1/about-us/';
+const API_ACTOR = 'https://ciisa.coningenio.cl/v1/about-us/';
 const API_SERVICIOS = 'https://ciisa.coningenio.cl/v1/services/';
-const API_HEADERS = {
+const ENCABEZADOS_API = {
   Authorization: 'Bearer ciisa'
 };
 
-const actorLocal = {
-  description: 'Proviemplea apoya a personas que buscan mejorar sus oportunidades laborales mediante orientacion, capacitacion y vinculacion con ofertas de empleo.',
-  summary: 'Orientacion laboral',
-  impact: 'Acompanamiento VcM'
+const datosActor = {
+  descripcion: 'Proviemplea es una propuesta digital inspirada en el Departamento de Empleo de Providencia. Su objetivo es acercar informacion laboral a vecinos, vecinas y personas que buscan nuevas oportunidades.',
+  resumen: '4 programas de apoyo',
+  impacto: 'Atencion municipal gratuita'
 };
 
-const serviciosLocales = [
+const serviciosBase = [
   {
-    title: 'Orientacion laboral',
-    description: 'Apoyo para construir CV, preparar entrevistas y definir una ruta de busqueda de empleo.',
-    icon: 'bi-person-check'
+    titulo: 'Consultoria profesional',
+    descripcion: 'Apoyo para mejorar el CV, preparar entrevistas y ordenar una busqueda de empleo mas efectiva.',
+    icono: 'bi-person-check'
   },
   {
-    title: 'Capacitacion para el trabajo',
-    description: 'Talleres breves sobre empleabilidad, habilidades digitales y comunicacion laboral.',
-    icon: 'bi-mortarboard'
+    titulo: 'Inclusion laboral',
+    descripcion: 'Orientacion para personas mayores, personas con discapacidad y otros grupos que requieren acompanamiento especializado.',
+    icono: 'bi-universal-access'
   },
   {
-    title: 'Vinculacion con empresas',
-    description: 'Derivacion a oportunidades segun perfil, disponibilidad y area de interes.',
-    icon: 'bi-building-check'
+    titulo: 'Linea regular',
+    descripcion: 'Atencion para postulantes de areas administrativas, operativas, comerciales y de servicios.',
+    icono: 'bi-building-check'
+  },
+  {
+    titulo: 'Empleo domestico',
+    descripcion: 'Registro y derivacion de perfiles para labores de cuidado, apoyo del hogar y servicios en domicilios particulares.',
+    icono: 'bi-house-heart'
+  },
+  {
+    titulo: 'Bolsa de trabajo',
+    descripcion: 'Conexion entre empresas que publican vacantes y personas que buscan una oportunidad laboral.',
+    icono: 'bi-briefcase'
+  },
+  {
+    titulo: 'Entrevistas masivas',
+    descripcion: 'Jornadas de seleccion que acercan a empleadores y postulantes en un mismo espacio.',
+    icono: 'bi-people'
   }
 ];
 
-const ofertas = [
+const ofertasLaborales = [
   {
-    cargo: 'Asistente administrativo',
+    cargo: 'Asistente administrativo municipal',
     modalidad: 'Presencial',
     comuna: 'Providencia',
     descripcion: 'Apoyo en atencion de publico, registro de documentos y coordinacion interna.'
   },
   {
-    cargo: 'Ejecutivo de atencion al cliente',
+    cargo: 'Ejecutivo de atencion a vecinos',
     modalidad: 'Hibrida',
-    comuna: 'Santiago',
-    descripcion: 'Gestion de consultas, seguimiento de casos y uso de plataformas digitales.'
+    comuna: 'Providencia',
+    descripcion: 'Gestion de consultas, seguimiento de casos y uso de plataformas digitales de atencion.'
   },
   {
-    cargo: 'Operario logistico',
+    cargo: 'Apoyo logistico para comercio local',
     modalidad: 'Presencial',
-    comuna: 'Quilicura',
+    comuna: 'Providencia',
     descripcion: 'Recepcion, orden de bodega, preparacion de pedidos y control basico de stock.'
   },
   {
-    cargo: 'Practica soporte TI',
+    cargo: 'Practica de soporte TI',
     modalidad: 'Remota',
-    comuna: 'Remoto',
+    comuna: 'Providencia / Remoto',
     descripcion: 'Apoyo a usuarios, documentacion de incidentes y configuracion inicial de equipos.'
   },
   {
-    cargo: 'Vendedor integral',
+    cargo: 'Vendedor integral en servicios',
     modalidad: 'Presencial',
-    comuna: 'Nunoa',
+    comuna: 'Providencia',
     descripcion: 'Atencion en sala, reposicion, cierre de ventas y orientacion a clientes.'
+  },
+  {
+    cargo: 'Asistente de cuidado domiciliario',
+    modalidad: 'Presencial',
+    comuna: 'Providencia',
+    descripcion: 'Apoyo en tareas de cuidado, acompanamiento y labores basicas en domicilio particular.'
   }
 ];
 
-function obtenerTexto(objeto, claves, respaldo) {
-  for (let i = 0; i < claves.length; i++) {
-    const valor = objeto[claves[i]];
+function obtenerGuardadas() {
+  try {
+    const guardadas = localStorage.getItem('proviemplea_guardadas');
+    return guardadas ? JSON.parse(guardadas) : [];
+  } catch (error) {
+    return [];
+  }
+}
 
-    if (typeof valor === 'string' && valor.trim() !== '') {
-      return valor;
+function actualizarGuardadas(guardadas) {
+  try {
+    localStorage.setItem('proviemplea_guardadas', JSON.stringify(guardadas));
+  } catch (error) {
+    return false;
+  }
+
+  return true;
+}
+
+function ofertaEstaGuardada(cargo) {
+  return obtenerGuardadas().includes(cargo);
+}
+
+function actualizarContadorGuardadas() {
+  const contadorGuardadas = document.getElementById('contadorGuardadas');
+  contadorGuardadas.textContent = 'Oportunidades guardadas: ' + obtenerGuardadas().length;
+}
+
+function buscarTexto(registro, campos, textoRespaldo) {
+  for (let i = 0; i < campos.length; i++) {
+    const texto = registro[campos[i]];
+
+    if (typeof texto === 'string' && texto.trim() !== '') {
+      return texto;
     }
   }
 
-  return respaldo;
+  return textoRespaldo;
 }
 
-function normalizarActor(datos) {
-  const origen = Array.isArray(datos) ? datos[0] : datos;
+function prepararActor(datos) {
+  const registro = Array.isArray(datos) ? datos[0] : datos;
 
-  if (typeof origen !== 'object' || origen === null) {
-    return actorLocal;
+  if (typeof registro !== 'object' || registro === null) {
+    return datosActor;
   }
 
   return {
-    description: obtenerTexto(origen, ['description', 'descripcion', 'about', 'mision', 'mission'], actorLocal.description),
-    summary: obtenerTexto(origen, ['title', 'titulo', 'name', 'nombre'], actorLocal.summary),
-    impact: obtenerTexto(origen, ['impact', 'impacto', 'vision', 'objective', 'objetivo'], actorLocal.impact)
+    descripcion: buscarTexto(registro, ['description', 'descripcion', 'about', 'mision', 'mission'], datosActor.descripcion),
+    resumen: buscarTexto(registro, ['title', 'titulo', 'name', 'nombre'], datosActor.resumen),
+    impacto: buscarTexto(registro, ['impact', 'impacto', 'vision', 'objective', 'objetivo'], datosActor.impacto)
   };
 }
 
 function mostrarActor(actor) {
-  document.getElementById('actorDescripcion').textContent = actor.description;
-  document.getElementById('actorResumen').textContent = actor.summary;
-  document.getElementById('actorImpacto').textContent = actor.impact;
+  document.getElementById('actorDescripcion').textContent = actor.descripcion;
+  document.getElementById('actorResumen').textContent = actor.resumen;
+  document.getElementById('actorImpacto').textContent = actor.impacto;
 }
 
 async function cargarActor() {
   const estadoActor = document.getElementById('estadoActor');
+  estadoActor.textContent = 'Cargando...';
 
   try {
-    const respuesta = await fetch(API_ABOUT_US, { headers: API_HEADERS });
+    const respuesta = await fetch(API_ACTOR, { headers: ENCABEZADOS_API });
 
     if (!respuesta.ok) {
-      throw new Error('No se pudo obtener la informacion');
+      throw new Error('No se pudo cargar la informacion del actor.');
     }
 
     const datos = await respuesta.json();
-    mostrarActor(normalizarActor(datos));
-    estadoActor.textContent = 'Actor desde API';
+    mostrarActor(prepararActor(datos));
+    estadoActor.textContent = 'Datos desde API';
     estadoActor.className = 'badge text-bg-success';
   } catch (error) {
-    mostrarActor(actorLocal);
-    estadoActor.textContent = 'Actor local';
+    mostrarActor(datosActor);
+    estadoActor.textContent = 'Datos locales';
     estadoActor.className = 'badge text-bg-warning';
   }
 }
 
-function normalizarServicios(datos) {
-  if (!Array.isArray(datos)) {
-    return serviciosLocales;
+function obtenerListaServicios(datos) {
+  if (Array.isArray(datos)) {
+    return datos;
   }
 
-  return datos.map(function (servicio, indice) {
+  if (datos && typeof datos === 'object') {
+    return datos.services || datos.servicios || datos.data || datos.results || [];
+  }
+
+  return [];
+}
+
+function prepararServicios(datos) {
+  const lista = obtenerListaServicios(datos);
+
+  if (!Array.isArray(lista) || lista.length === 0) {
+    return serviciosBase;
+  }
+
+  return lista.map(function (servicio, indice) {
+    const respaldo = serviciosBase[indice % serviciosBase.length];
+
+    if (typeof servicio !== 'object' || servicio === null) {
+      return respaldo;
+    }
+
     return {
-      title: servicio.title || servicio.name || servicio.nombre || serviciosLocales[indice % serviciosLocales.length].title,
-      description: servicio.description || servicio.descripcion || servicio.text || serviciosLocales[indice % serviciosLocales.length].description,
-      icon: serviciosLocales[indice % serviciosLocales.length].icon
+      titulo: servicio.title || servicio.name || servicio.nombre || respaldo.titulo,
+      descripcion: servicio.description || servicio.descripcion || servicio.text || respaldo.descripcion,
+      icono: respaldo.icono
     };
   }).slice(0, 6);
 }
@@ -136,9 +206,9 @@ function mostrarServicios(servicios) {
     listaServicios.innerHTML += `
       <div class="col-md-4">
         <article class="service-card" tabindex="0">
-          <i class="bi ${servicio.icon} icon-service" aria-hidden="true"></i>
-          <h3 class="h5">${servicio.title}</h3>
-          <p>${servicio.description}</p>
+          <i class="bi ${servicio.icono} icon-service" aria-hidden="true"></i>
+          <h3 class="h5">${servicio.titulo}</h3>
+          <p>${servicio.descripcion}</p>
         </article>
       </div>
     `;
@@ -147,20 +217,23 @@ function mostrarServicios(servicios) {
 
 async function cargarServicios() {
   const estadoApi = document.getElementById('estadoApi');
+  const listaServicios = document.getElementById('listaServicios');
+  estadoApi.textContent = 'Cargando...';
+  listaServicios.innerHTML = '<p class="text-muted mb-0">Cargando servicios...</p>';
 
   try {
-    const respuesta = await fetch(API_SERVICIOS, { headers: API_HEADERS });
+    const respuesta = await fetch(API_SERVICIOS, { headers: ENCABEZADOS_API });
 
     if (!respuesta.ok) {
-      throw new Error('No se pudo obtener la informacion');
+      throw new Error('No se pudo cargar la lista de servicios.');
     }
 
     const datos = await respuesta.json();
-    mostrarServicios(normalizarServicios(datos));
+    mostrarServicios(prepararServicios(datos));
     estadoApi.textContent = 'Datos desde API';
     estadoApi.className = 'badge text-bg-success';
   } catch (error) {
-    mostrarServicios(serviciosLocales);
+    mostrarServicios(serviciosBase);
     estadoApi.textContent = 'Datos locales';
     estadoApi.className = 'badge text-bg-warning';
   }
@@ -174,14 +247,19 @@ function mostrarOfertas() {
 
   listaOfertas.innerHTML = '';
 
-  const resultado = ofertas.filter(function (oferta) {
-    const textoCompleto = oferta.cargo + ' ' + oferta.modalidad + ' ' + oferta.comuna + ' ' + oferta.descripcion;
-    const coincideTexto = textoCompleto.toLowerCase().includes(textoBusqueda);
+  const ofertasFiltradas = ofertasLaborales.filter(function (oferta) {
+    const textoOferta = oferta.cargo + ' ' + oferta.modalidad + ' ' + oferta.comuna + ' ' + oferta.descripcion;
+    const coincideTexto = textoOferta.toLowerCase().includes(textoBusqueda);
     const coincideModalidad = modalidad === 'todas' || oferta.modalidad === modalidad;
     return coincideTexto && coincideModalidad;
   });
 
-  resultado.forEach(function (oferta) {
+  ofertasFiltradas.forEach(function (oferta) {
+    const estaGuardada = ofertaEstaGuardada(oferta.cargo);
+    const claseBoton = estaGuardada ? 'btn-primary' : 'btn-outline-primary';
+    const textoBoton = estaGuardada ? 'Guardada' : 'Guardar';
+    const iconoBoton = estaGuardada ? 'bi-bookmark-check-fill' : 'bi-bookmark';
+
     listaOfertas.innerHTML += `
       <div class="col-md-6">
         <article class="oferta-card">
@@ -189,39 +267,48 @@ function mostrarOfertas() {
           <h3 class="h5">${oferta.cargo}</h3>
           <p class="mb-1"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${oferta.comuna}</p>
           <p>${oferta.descripcion}</p>
-          <button class="btn btn-outline-primary btn-sm boton-guardar" type="button">
-            <i class="bi bi-bookmark" aria-hidden="true"></i> Guardar
+          <button class="btn ${claseBoton} btn-sm boton-guardar" type="button" data-cargo="${oferta.cargo}" aria-pressed="${estaGuardada}">
+            <i class="bi ${iconoBoton}" aria-hidden="true"></i> ${textoBoton}
           </button>
         </article>
       </div>
     `;
   });
 
-  contadorOfertas.textContent = 'Resultados encontrados: ' + resultado.length;
+  if (ofertasFiltradas.length === 0) {
+    listaOfertas.innerHTML = `
+      <div class="col-12">
+        <p class="text-muted mb-0">No hay oportunidades con esos filtros por ahora.</p>
+      </div>
+    `;
+  }
+
+  contadorOfertas.textContent = 'Resultados encontrados: ' + ofertasFiltradas.length;
+  actualizarContadorGuardadas();
 }
 
-function validarCampo(id, errorId, mensajeVacio, mensajeCorto, largoMinimo) {
-  const campo = document.getElementById(id);
-  const error = document.getElementById(errorId);
+function validarCampo(idCampo, idMensaje, mensajeVacio, mensajeCorto, largoMinimo) {
+  const campo = document.getElementById(idCampo);
+  const mensaje = document.getElementById(idMensaje);
   const valor = campo.value.trim();
 
   if (valor === '') {
     campo.classList.add('is-invalid');
     campo.classList.remove('is-valid');
-    error.textContent = mensajeVacio;
+    mensaje.textContent = mensajeVacio;
     return false;
   }
 
   if (valor.length < largoMinimo) {
     campo.classList.add('is-invalid');
     campo.classList.remove('is-valid');
-    error.textContent = mensajeCorto;
+    mensaje.textContent = mensajeCorto;
     return false;
   }
 
   campo.classList.remove('is-invalid');
   campo.classList.add('is-valid');
-  error.textContent = 'Correcto.';
+  mensaje.textContent = 'Correcto.';
   return true;
 }
 
@@ -254,7 +341,28 @@ function validarCorreo() {
 }
 
 function validarTelefono() {
-  return validarCampo('telefono', 'errorTelefono', 'Debe ingresar su telefono.', 'El telefono debe tener minimo 8 caracteres.', 8);
+  const telefono = document.getElementById('telefono');
+  const errorTelefono = document.getElementById('errorTelefono');
+  const valor = telefono.value.trim();
+
+  if (valor === '') {
+    telefono.classList.add('is-invalid');
+    telefono.classList.remove('is-valid');
+    errorTelefono.textContent = 'Debe ingresar su telefono.';
+    return false;
+  }
+
+  if (!/^[0-9+ ]{8,15}$/.test(valor)) {
+    telefono.classList.add('is-invalid');
+    telefono.classList.remove('is-valid');
+    errorTelefono.textContent = 'Use solo numeros, espacios o +. Debe tener entre 8 y 15 caracteres.';
+    return false;
+  }
+
+  telefono.classList.remove('is-invalid');
+  telefono.classList.add('is-valid');
+  errorTelefono.textContent = 'Telefono correcto.';
+  return true;
 }
 
 function validarArea() {
@@ -278,17 +386,20 @@ function validarMensaje() {
   return validarCampo('mensaje', 'errorMensaje', 'Debe escribir un mensaje.', 'El mensaje debe tener minimo 12 caracteres.', 12);
 }
 
-function borrarEstilosFormulario() {
-  ['nombre', 'correo', 'telefono', 'areaInteres', 'mensaje'].forEach(function (id) {
+function limpiarFormulario() {
+  const campos = ['nombre', 'correo', 'telefono', 'areaInteres', 'mensaje'];
+  const mensajes = ['errorNombre', 'errorCorreo', 'errorTelefono', 'errorArea', 'errorMensaje'];
+
+  campos.forEach(function (id) {
     document.getElementById(id).classList.remove('is-valid', 'is-invalid');
   });
 
-  ['errorNombre', 'errorCorreo', 'errorTelefono', 'errorArea', 'errorMensaje'].forEach(function (id) {
+  mensajes.forEach(function (id) {
     document.getElementById(id).textContent = '';
   });
 }
 
-function iniciarEventos() {
+function activarEventos() {
   const botonContraste = document.getElementById('btnContraste');
   const buscador = document.getElementById('buscadorOfertas');
   const filtroModalidad = document.getElementById('filtroModalidad');
@@ -296,8 +407,8 @@ function iniciarEventos() {
   const formulario = document.getElementById('formPostulacion');
 
   botonContraste.addEventListener('click', function () {
-    document.body.classList.toggle('modo-contraste');
-    botonContraste.setAttribute('aria-pressed', document.body.classList.contains('modo-contraste').toString());
+    const contrasteActivo = document.body.classList.toggle('modo-contraste');
+    botonContraste.setAttribute('aria-pressed', contrasteActivo.toString());
   });
 
   buscador.addEventListener('input', mostrarOfertas);
@@ -307,9 +418,19 @@ function iniciarEventos() {
     const boton = evento.target.closest('.boton-guardar');
 
     if (boton !== null) {
+      const cargo = boton.dataset.cargo;
+      const guardadas = obtenerGuardadas();
+
+      if (!guardadas.includes(cargo)) {
+        guardadas.push(cargo);
+      }
+
+      actualizarGuardadas(guardadas);
       boton.classList.remove('btn-outline-primary');
       boton.classList.add('btn-primary');
+      boton.setAttribute('aria-pressed', 'true');
       boton.innerHTML = '<i class="bi bi-bookmark-check-fill" aria-hidden="true"></i> Guardada';
+      actualizarContadorGuardadas();
     }
   });
 
@@ -326,14 +447,14 @@ function iniciarEventos() {
   formulario.addEventListener('submit', function (evento) {
     evento.preventDefault();
 
-    const formularioOk = validarNombre() && validarCorreo() && validarTelefono() && validarArea() && validarMensaje();
+    const formularioValido = validarNombre() && validarCorreo() && validarTelefono() && validarArea() && validarMensaje();
     const resultado = document.getElementById('resultadoFormulario');
 
-    if (formularioOk) {
+    if (formularioValido) {
       resultado.textContent = 'Postulacion enviada correctamente.';
       resultado.className = 'mt-3 mb-0 fw-bold texto-ok';
       formulario.reset();
-      borrarEstilosFormulario();
+      limpiarFormulario();
     } else {
       resultado.textContent = 'Revise los datos antes de enviar.';
       resultado.className = 'mt-3 mb-0 fw-bold texto-error';
@@ -341,11 +462,12 @@ function iniciarEventos() {
   });
 }
 
-function iniciarPagina() {
+function iniciarSitio() {
   cargarActor();
   cargarServicios();
   mostrarOfertas();
-  iniciarEventos();
+  actualizarContadorGuardadas();
+  activarEventos();
 }
 
-document.addEventListener('DOMContentLoaded', iniciarPagina);
+document.addEventListener('DOMContentLoaded', iniciarSitio);

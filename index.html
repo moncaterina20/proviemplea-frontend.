@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sitio web frontend para Proviemplea, actor externo VcM de Evaluacion 3.">
-    <title>Proviemplea | Evaluacion 3 Frontend</title>
+    <meta name="description" content="Sitio web de Proviemplea, una propuesta para apoyar la busqueda laboral en Providencia.">
+    <title>Proviemplea | Empleo Providencia</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
@@ -39,11 +39,11 @@
 
     <main id="contenido">
       <section class="hero" id="inicio">
-        <img src="assets/proviemplea-hero.png" alt="Personas participando en una orientacion laboral" class="hero-img">
+        <img src="assets/proviemplea-hero-v2.png" alt="Personas recibiendo orientacion laboral en una oficina moderna" class="hero-img">
         <div class="hero-text container">
-          <p class="hero-kicker">Vinculacion con el Medio 2026</p>
+          <p class="hero-kicker">Departamento de Empleo Providencia</p>
           <h1>Proviemplea</h1>
-          <p>Plataforma informativa para apoyar orientacion laboral, capacitacion y postulacion a oportunidades de empleo.</p>
+          <p>Un espacio para encontrar orientacion laboral, conocer programas de apoyo y revisar oportunidades de empleo.</p>
           <a class="btn btn-primary btn-lg me-2 mb-2" href="#oportunidades">
             <i class="bi bi-briefcase" aria-hidden="true"></i> Ver oportunidades
           </a>
@@ -77,28 +77,28 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-5">
               <p class="mini-title">Actor externo</p>
-              <h2>Apoyo para la insercion laboral</h2>
-              <p class="lead" id="actorDescripcion">Este sitio presenta una propuesta frontend para Proviemplea, enfocada en facilitar el acceso a informacion laboral y mejorar la comunicacion con personas usuarias.</p>
+              <h2>Puente entre personas y empresas</h2>
+              <p class="lead" id="actorDescripcion">Proviemplea acerca los servicios del Departamento de Empleo de Providencia a personas que buscan insertarse o reinsertarse en el mundo laboral.</p>
               <span class="badge text-bg-primary" id="estadoActor">Cargando datos</span>
             </div>
             <div class="col-lg-7">
               <div class="row g-3">
                 <div class="col-md-4">
                   <article class="metric-box">
-                    <strong>3</strong>
-                    <span id="actorResumen">Lineas de apoyo</span>
+                    <strong>4</strong>
+                    <span id="actorResumen">Programas de apoyo</span>
                   </article>
                 </div>
                 <div class="col-md-4">
                   <article class="metric-box">
-                    <strong>5</strong>
+                    <strong>6</strong>
                     <span>Oportunidades filtrables</span>
                   </article>
                 </div>
                 <div class="col-md-4">
                   <article class="metric-box">
                     <strong>100%</strong>
-                    <span id="actorImpacto">Diseno responsivo</span>
+                    <span id="actorImpacto">Orientacion gratuita</span>
                   </article>
                 </div>
               </div>
@@ -112,8 +112,8 @@
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
             <div>
               <p class="mini-title">Servicios Proviemplea</p>
-              <h2>Orientacion y acompanamiento</h2>
-              <p class="text-muted mb-0">Los servicios se cargan con JavaScript desde una API y usan respaldo local si no hay conexion.</p>
+              <h2>Programas de empleabilidad</h2>
+              <p class="text-muted mb-0">Si la API no responde, el sitio muestra una version local para que la informacion siga disponible.</p>
             </div>
             <span class="badge text-bg-primary" id="estadoApi">Cargando datos</span>
           </div>
@@ -127,7 +127,7 @@
             <div class="col-lg-4">
               <p class="mini-title">Oportunidades</p>
               <h2>Buscador laboral</h2>
-              <p>Filtra ofertas por texto y modalidad. El contador se actualiza mientras se escribe.</p>
+              <p>Busca oportunidades por cargo, comuna o modalidad. El contador cambia automaticamente mientras escribes.</p>
               <label for="buscadorOfertas" class="form-label">Buscar oportunidad</label>
               <input class="form-control" type="search" id="buscadorOfertas" placeholder="Ej: ventas, remoto, practica" aria-describedby="contadorOfertas">
 
@@ -139,6 +139,7 @@
                 <option value="Remota">Remota</option>
               </select>
               <p class="mt-2 text-muted" id="contadorOfertas" aria-live="polite"></p>
+              <p class="text-muted" id="contadorGuardadas" aria-live="polite">Oportunidades guardadas: 0</p>
             </div>
             <div class="col-lg-8">
               <div id="listaOfertas" class="row g-3" aria-label="Lista de oportunidades laborales"></div>
@@ -153,12 +154,12 @@
             <div class="col-lg-5">
               <p class="mini-title">Postulacion</p>
               <h2>Formulario de contacto</h2>
-              <p>Valida nombre, correo, telefono, area de interes y mensaje antes de enviar.</p>
+              <p>Completa tus datos para dejar una solicitud de orientacion o postulacion.</p>
               <address>
-                <strong>Proviemplea</strong><br>
-                Programa de orientacion e intermediacion laboral<br>
-                Correo: <a href="mailto:contacto@proviemplea.cl">contacto@proviemplea.cl</a><br>
-                Horario: lunes a viernes, 09:00 a 18:00 hrs.
+                <strong>Departamento de Empleo Providencia</strong><br>
+                Los Jesuitas 881, Providencia<br>
+                Correo: <a href="mailto:empleo@providencia.cl">empleo@providencia.cl</a><br>
+                Horario: lunes a viernes, 08:30 a 13:00 hrs.
               </address>
             </div>
 
@@ -178,17 +179,17 @@
                     </div>
                     <div class="col-md-6">
                       <label for="telefono" class="form-label">Telefono</label>
-                      <input type="tel" id="telefono" class="form-control" required minlength="8" autocomplete="tel">
+                      <input type="tel" id="telefono" class="form-control" required minlength="8" pattern="[0-9+ ]{8,15}" autocomplete="tel">
                       <div id="errorTelefono" class="form-text" aria-live="polite"></div>
                     </div>
                     <div class="col-md-6">
                       <label for="areaInteres" class="form-label">Area de interes</label>
                       <select id="areaInteres" class="form-select" required>
                         <option value="">Seleccione una opcion</option>
-                        <option>Ventas y atencion</option>
-                        <option>Administracion</option>
-                        <option>Logistica</option>
-                        <option>Tecnologia</option>
+                        <option>Consultoria profesional</option>
+                        <option>Inclusion laboral</option>
+                        <option>Linea regular</option>
+                        <option>Empleo domestico</option>
                       </select>
                       <div id="errorArea" class="form-text" aria-live="polite"></div>
                     </div>
@@ -212,7 +213,7 @@
 
     <footer class="footer text-center text-md-start">
       <div class="container">
-        <p class="mb-0">Trabajo academico - Evaluacion 3 Desarrollo Frontend - Proviemplea VcM</p>
+        <p class="mb-0">Trabajo academico - Evaluacion 3 Desarrollo Frontend - Proviemplea / Empleo Providencia</p>
       </div>
     </footer>
 
